@@ -1,0 +1,89 @@
+<div class="page-wrapper">
+
+  <!-- MENU SIDEBAR-->
+  <aside class="menu-sidebar d-none d-lg-block">
+    <div class="logo">
+      <a routerLink="/products">
+        <img src="assets/images/logo.png" alt="Nexa" class="img-responsive">
+      </a>
+    </div>
+    <app-product-category-menu></app-product-category-menu>
+  </aside>
+  <!-- END MENU SIDEBAR-->
+
+  <!-- PAGE CONTAINER-->
+  <div class="page-container">
+    <!-- HEADER DESKTOP-->
+    <header class="header-desktop">
+      <div class="section-content section-content-p30">
+        <div class="container-fluid">
+          <div class="header-wrap">
+            <app-search></app-search>
+            
+            <div class="d-flex align-items-center gap-3">
+              <!-- Cart Area -->
+              <div class="cart-area">
+                <a routerLink="/cart">
+                  <div class="total">
+                    {{ cartService.totalPrice() | currency:'USD' }}
+                    <span>{{ cartService.totalQuantity() }}</span>
+                  </div>
+                  <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <!-- User / Auth Actions -->
+              <div class="auth-header-area ms-2">
+                @if (authService.isLoggedIn()) {
+                  <div class="d-flex align-items-center gap-2 text-white">
+                    <span class="user-badge text-white font-weight-semibold">
+                      <i class="fas fa-user-circle me-1"></i>
+                      {{ authService.currentUser()?.username }}
+                      @if (authService.isAdmin()) {
+                        <span class="badge bg-warning text-dark ms-1">ADMIN</span>
+                      }
+                    </span>
+                    <button (click)="logout()" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                      <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                  </div>
+                } @else {
+                  <div class="d-flex align-items-center gap-2">
+                    <a routerLink="/login" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                      <i class="fas fa-sign-in-alt me-1"></i> Login
+                    </a>
+                    <a routerLink="/register" class="btn btn-light btn-sm rounded-pill px-3 text-primary font-weight-bold">
+                      Register
+                    </a>
+                  </div>
+                }
+              </div>
+            </div>
+
+          </div>
+          <div class="account-wrap"></div>
+        </div>
+      </div>
+    </header>
+    <!-- END HEADER DESKTOP-->
+
+    <!-- MAIN CONTENT-->
+    <router-outlet></router-outlet>
+
+  </div>
+</div>
+<!-- END PAGE CONTAINER-->
+
+<footer>
+  <div style="border-top:1px solid #1e293b; padding:24px 0 16px;">
+    <p style="font-size:13px; color:#64748b; margin-bottom:8px;">
+      <span style="font-weight:700; color:#2563eb;">NEXA</span> — Next-Gen Electronics Store
+    </p>
+    <ul>
+      <li><a href="#">About Us</a></li>
+      <li><a href="#">Contact Us</a></li>
+      <li><a href="#">Help</a></li>
+    </ul>
+    <p style="font-size:12px; color:#475569; margin-top:8px;">© 2026 NEXA. All rights reserved.</p>
+  </div>
+</footer>

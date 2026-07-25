@@ -1,0 +1,56 @@
+<div class="menu-sidebar-content js-scrollbar1">
+  <nav class="navbar-sidebar">
+    <ul class="list-unstyled navbar-list" style="margin-bottom:16px;">
+      <li>
+        <a routerLink="/products" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+          <i class="fas fa-th-large" style="font-size:13px;"></i> All Products
+        </a>
+      </li>
+      @if (authService.isLoggedIn()) {
+        <li>
+          <a routerLink="/my-orders" routerLinkActive="active-link">
+            <i class="fas fa-box" style="font-size:13px;"></i> My Orders
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- Admin Section -->
+    @if (authService.isAdmin()) {
+      <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#f59e0b; padding:0 16px; margin-bottom:12px;">
+        <i class="fas fa-shield-alt me-1"></i> Admin Panel
+      </p>
+      <ul class="list-unstyled navbar-list" style="margin-bottom:16px;">
+        <li>
+          <a routerLink="/admin/products" routerLinkActive="active-link">
+            <i class="fas fa-cube" style="font-size:13px;"></i> Products Control
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/categories" routerLinkActive="active-link">
+            <i class="fas fa-tags" style="font-size:13px;"></i> Categories Control
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/orders" routerLinkActive="active-link">
+            <i class="fas fa-receipt" style="font-size:13px;"></i> Orders Control
+          </a>
+        </li>
+      </ul>
+    }
+
+    <!-- Categories Section -->
+    <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#94a3b8; padding:0 16px; margin-bottom:12px;">Categories</p>
+    <ul class="list-unstyled navbar-list">
+      @for (category of categories(); track category.id) {
+        <li>
+          <a routerLink="/category/{{ category.id }}" routerLinkActive="active-link">
+            <i class="fas fa-tag" style="font-size:12px;"></i> {{ category.name }}
+          </a>
+        </li>
+      } @empty {
+        <li style="padding:10px 16px; color:#94a3b8; font-size:14px;">No categories available</li>
+      }
+    </ul>
+  </nav>
+</div>

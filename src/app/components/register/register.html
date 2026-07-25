@@ -1,0 +1,118 @@
+<div class="main-content">
+  <div class="section-content section-content-p30">
+    <div class="container-fluid" style="padding-top: 20px;">
+      <div class="auth-card mx-auto">
+        <div class="text-center mb-4">
+          <div class="auth-icon mb-3">
+            <i class="fas fa-user-plus"></i>
+          </div>
+          <h2 class="auth-title">Create Account</h2>
+          <p class="text-muted">Join NEXA to start shopping</p>
+        </div>
+
+        @if (errorMessage()) {
+          <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i> {{ errorMessage() }}
+          </div>
+        }
+
+        @if (successMessage()) {
+          <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="fas fa-check-circle me-2"></i> {{ successMessage() }}
+          </div>
+        }
+
+        <form (ngSubmit)="onSubmit()">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="firstName" class="form-label font-weight-semibold">First Name</label>
+              <input 
+                type="text" 
+                id="firstName" 
+                name="firstName" 
+                [(ngModel)]="firstName" 
+                class="form-control" 
+                placeholder="First name" 
+              />
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="lastName" class="form-label font-weight-semibold">Last Name</label>
+              <input 
+                type="text" 
+                id="lastName" 
+                name="lastName" 
+                [(ngModel)]="lastName" 
+                class="form-control" 
+                placeholder="Last name" 
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="username" class="form-label font-weight-semibold">Username *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-user text-muted"></i></span>
+              <input 
+                type="text" 
+                id="username" 
+                name="username" 
+                [(ngModel)]="username" 
+                class="form-control" 
+                placeholder="Choose a username" 
+                required 
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label font-weight-semibold">Email *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-envelope text-muted"></i></span>
+              <input 
+                type="email" 
+                id="email" 
+                name="email" 
+                [(ngModel)]="email" 
+                class="form-control" 
+                placeholder="name@example.com" 
+                required 
+              />
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label for="password" class="form-label font-weight-semibold">Password *</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="fas fa-key text-muted"></i></span>
+              <input 
+                type="password" 
+                id="password" 
+                name="password" 
+                [(ngModel)]="password" 
+                class="form-control" 
+                placeholder="Create a password" 
+                required 
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 btn-auth" [disabled]="isLoading()">
+            @if (isLoading()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+              Creating Account...
+            } @else {
+              <i class="fas fa-user-check me-2"></i> Register
+            }
+          </button>
+        </form>
+
+        <div class="text-center mt-4">
+          <p class="mb-0 text-muted">
+            Already have an account? 
+            <a routerLink="/login" class="auth-link">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

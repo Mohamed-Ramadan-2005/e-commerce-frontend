@@ -1,0 +1,14 @@
+<div class="product-container">
+  <h2>Our Products</h2>
+  
+  @for (product of products; track product.id) {
+    <div class="product-card">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <p>Price: {{ product.price | currency:'USD' }}</p>
+        <p>Stock Quantity: {{ product.stockQuantity }}</p>
+    </div>
+  } @empty {
+    <p>No products available right now.</p>
+  }
+</div>

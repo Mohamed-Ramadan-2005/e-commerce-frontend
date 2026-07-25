@@ -1,0 +1,141 @@
+<div class="main-content">
+  <div class="section-content section-content-p30">
+    <div class="container-fluid" style="padding-top: 20px;">
+      
+      <!-- Top Bar -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold text-dark mb-1">
+            <span class="badge bg-warning text-dark me-2">ADMIN</span> Product Management
+          </h2>
+          <p class="text-muted mb-0">Create, edit, and delete store products</p>
+        </div>
+        <button (click)="openCreateForm()" class="btn btn-primary rounded-pill px-4">
+          <i class="fas fa-plus me-2"></i> Add New Product
+        </button>
+      </div>
+
+      @if (successMessage()) {
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+          <i class="fas fa-check-circle me-2"></i> {{ successMessage() }}
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+          <i class="fas fa-exclamation-circle me-2"></i> {{ errorMessage() }}
+        </div>
+      }
+
+      <!-- Form Card -->
+      @if (showForm()) {
+        <div class="card border-0 shadow border-top-primary mb-4 rounded-4 p-4">
+          <h4 class="fw-bold mb-3">{{ isEditMode() ? 'Edit Product' : 'Create New Product' }}</h4>
+          <form (ngSubmit)="saveProduct()">
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-semibold">Product Name *</label>
+                <input type="text" [(ngModel)]="name" name="name" class="form-control" placeholder="e.g. MacBook Pro M3" required />
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label font-weight-semibold">Price ($) *</label>
+                <input type="number" [(ngModel)]="price" name="price" class="form-control" step="0.01" min="0" required />
+              </div>
+              <div class="col-md-3 mb-3">
+                <label class="form-label font-weight-semibold">Stock Quantity *</label>
+                <input type="number" [(ngModel)]="stockQuantity" name="stockQuantity" class="form-control" min="0" required />
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-semibold">Category</label>
+                <select [(ngModel)]="categoryId" name="categoryId" class="form-select">
+                  <option [ngValue]="undefined">Select Category</option>
+                  @for (cat of categories(); track cat.id) {
+                    <option [value]="cat.id">{{ cat.name }}</option>
+                  }
+                </select>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label font-weight-semibold">Image URL *</label>
+                <input type="url" [(ngModel)]="imageUrl" name="imageUrl" class="form-control" placeholder="https://example.com/image.jpg" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label font-weight-semibold">Description</label>
+              <textarea [(ngModel)]="description" name="description" class="form-control" rows="3" placeholder="Product details..."></textarea>
+            </div>
+
+            <div class="d-flex gap-2 justify-content-end">
+              <button type="button" (click)="cancelForm()" class="btn btn-light rounded-pill px-4">Cancel</button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4" [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  <span class="spinner-border spinner-border-sm me-2"></span> Saving...
+                } @else {
+                  <i class="fas fa-save me-2"></i> Save Product
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- Products Table -->
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="card-body p-0">
+          @if (isLoading()) {
+            <div class="text-center py-5">
+              <div class="spinner-border text-primary" role="status"></div>
+              <p class="mt-2 text-muted">Loading products...</p>
+            </div>
+          } @else if (products().length > 0) {
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead class="bg-light font-small">
+                  <tr>
+                    <th class="ps-4">Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th class="text-end pe-4">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (product of products(); track product.id) {
+                    <tr>
+                      <td class="ps-4 py-3">
+                        <img [src]="product.imageUrl" [alt]="product.name" class="rounded-3" style="width: 48px; height: 48px; object-fit: contain; background: #f8fafc; padding: 4px;">
+                      </td>
+                      <td class="fw-bold">{{ product.name }}</td>
+                      <td class="text-primary fw-semibold">{{ product.price | currency:'USD' }}</td>
+                      <td>
+                        <span class="badge" [class.bg-success]="product.stockQuantity > 0" [class.bg-danger]="product.stockQuantity === 0">
+                          {{ product.stockQuantity }} units
+                        </span>
+                      </td>
+                      <td class="text-end pe-4">
+                        <button (click)="openEditForm(product)" class="btn btn-outline-primary btn-sm me-2 rounded-3">
+                          <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button (click)="deleteProduct(product.id)" class="btn btn-outline-danger btn-sm rounded-3">
+                          <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          } @else {
+            <div class="text-center py-5">
+              <p class="text-muted mb-0">No products found in database.</p>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
