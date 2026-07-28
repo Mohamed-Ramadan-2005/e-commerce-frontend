@@ -1,9 +1,10 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Category } from '../../common/category';
 import { CategoryService } from '../../services/CategoryService';
 import { AuthService } from '../../services/AuthService';
+import { CartService } from '../../services/CartService';
 
 @Component({
   selector: 'app-product-category-menu',
@@ -16,7 +17,9 @@ export class ProductCategoryMenu implements OnInit {
 
   constructor(
     private categoryService: CategoryService,
-    public authService: AuthService
+    public authService: AuthService,
+    private cartService: CartService,
+    private router: Router
   ) {}
 
   ngOnInit() {
@@ -28,5 +31,11 @@ export class ProductCategoryMenu implements OnInit {
         console.error('Error fetching categories:', err);
       }
     });
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.cartService.clearCart();
+    this.router.navigateByUrl('/products');
   }
 }

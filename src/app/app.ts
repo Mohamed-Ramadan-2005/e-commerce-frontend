@@ -23,6 +23,7 @@ export class App {
 
   logout(): void {
     this.authService.logout();
-    this.router.navigateByUrl('/login');
+    this.cartService.clearCart();
+    this.router.navigateByUrl('/products');
   }
 }

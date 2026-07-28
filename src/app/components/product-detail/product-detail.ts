@@ -4,6 +4,7 @@ import { CommonModule, CurrencyPipe } from '@angular/common';
 import { Product } from '../../common/product';
 import { ProductService } from '../../services/ProductService';
 import { CartService } from '../../services/CartService';
+import { AuthService } from '../../services/AuthService';
 
 @Component({
   selector: 'app-product-detail',
@@ -17,6 +18,7 @@ export class ProductDetail implements OnInit {
   constructor(
     private productService: ProductService,
     private cartService: CartService,
+    public authService: AuthService,
     private route: ActivatedRoute
   ) {}
 

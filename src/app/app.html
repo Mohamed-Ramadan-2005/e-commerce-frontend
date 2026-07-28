@@ -21,16 +21,18 @@
             <app-search></app-search>
             
             <div class="d-flex align-items-center gap-3">
-              <!-- Cart Area -->
-              <div class="cart-area">
-                <a routerLink="/cart">
-                  <div class="total">
-                    {{ cartService.totalPrice() | currency:'USD' }}
-                    <span>{{ cartService.totalQuantity() }}</span>
-                  </div>
-                  <i class="fa fa-shopping-cart" aria-hidden="true"></i>
-                </a>
-              </div>
+              <!-- Cart Area (hidden for admins) -->
+              @if (!authService.isAdmin()) {
+                <div class="cart-area">
+                  <a routerLink="/cart">
+                    <div class="total">
+                      {{ cartService.totalPrice() | currency:'USD' }}
+                      <span>{{ cartService.totalQuantity() }}</span>
+                    </div>
+                    <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                  </a>
+                </div>
+              }
 
               <!-- User / Auth Actions -->
               <div class="auth-header-area ms-2">

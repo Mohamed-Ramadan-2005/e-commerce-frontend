@@ -6,7 +6,7 @@
           <i class="fas fa-th-large" style="font-size:13px;"></i> All Products
         </a>
       </li>
-      @if (authService.isLoggedIn()) {
+      @if (authService.isLoggedIn() && !authService.isAdmin()) {
         <li>
           <a routerLink="/my-orders" routerLinkActive="active-link">
             <i class="fas fa-box" style="font-size:13px;"></i> My Orders
@@ -41,7 +41,7 @@
 
     <!-- Categories Section -->
     <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#94a3b8; padding:0 16px; margin-bottom:12px;">Categories</p>
-    <ul class="list-unstyled navbar-list">
+    <ul class="list-unstyled navbar-list" style="margin-bottom:16px;">
       @for (category of categories(); track category.id) {
         <li>
           <a routerLink="/category/{{ category.id }}" routerLinkActive="active-link">
@@ -52,5 +52,21 @@
         <li style="padding:10px 16px; color:#94a3b8; font-size:14px;">No categories available</li>
       }
     </ul>
+
+    <!-- Account Section (Moved to Bottom) -->
+    @if (authService.isLoggedIn()) {
+      <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #e2e8f0;">
+        <p style="font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:1.5px; color:#64748b; padding:0 16px; margin-bottom:12px;">
+          <i class="fas fa-user-circle me-1"></i> Account
+        </p>
+        <ul class="list-unstyled navbar-list" style="margin-bottom:0;">
+          <li>
+            <a (click)="logout()" style="cursor: pointer; color: #ef4444;">
+              <i class="fas fa-sign-out-alt" style="font-size:13px; color: #ef4444;"></i> Logout ({{ authService.currentUser()?.username }})
+            </a>
+          </li>
+        </ul>
+      </div>
+    }
   </nav>
 </div>

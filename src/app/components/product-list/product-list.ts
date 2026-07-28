@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { Product } from '../../common/product';
 import { ProductService, GetResponseProducts } from '../../services/ProductService';
 import { CartService } from '../../services/CartService';
+import { AuthService } from '../../services/AuthService';
 import { CurrencyPipe } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -28,6 +29,7 @@ export class ProductList implements OnInit {
   constructor(
     private productService: ProductService,
     private cartService: CartService,
+    public authService: AuthService,
     private route: ActivatedRoute
   ) {}
 

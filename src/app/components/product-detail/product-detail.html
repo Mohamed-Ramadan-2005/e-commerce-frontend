@@ -45,9 +45,11 @@
               </div>
 
               <div class="mt-4" style="display:flex; gap:12px; flex-wrap:wrap;">
-                <button (click)="addToCart()" class="primary-btn border-0">
-                  <i class="fas fa-cart-plus"></i> Add to Cart
-                </button>
+                @if (!authService.isAdmin()) {
+                  <button (click)="addToCart()" class="primary-btn border-0">
+                    <i class="fas fa-cart-plus"></i> Add to Cart
+                  </button>
+                }
                 <a routerLink="/products" class="btn btn-outline-secondary">
                   <i class="fas fa-arrow-left"></i> Back to Products
                 </a>
